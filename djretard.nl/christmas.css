@@ -1,0 +1,165 @@
+/* Kerstthema: kies dit thema via de @import-regel bovenaan styles.css. */
+.avatar-img {
+  background-image: url("logo_christmas.png");
+}
+
+:root,
+:root[data-theme="dark"] {
+  --bg-0: #091813;
+  --bg-1: #14281f;
+  --accent: #f1cf78;
+  --glass-border: rgba(241, 207, 120, 0.24);
+  --snow-color: rgba(223, 241, 232, 0.4);
+}
+
+:root[data-theme="light"] {
+  --bg-0: #f9f7ef;
+  --bg-1: #e6efe7;
+  --accent: #886021;
+  --glass-border: rgba(47, 100, 70, 0.22);
+  --snow-color: rgba(47, 100, 70, 0.3);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 12% 80%, rgba(176, 47, 65, 0.12), transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(225, 191, 104, 0.12), transparent 45%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  padding-top: max(76px, env(safe-area-inset-top));
+  padding-bottom: 68px;
+}
+
+.christmas-scene {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--snow-color);
+}
+
+/* Two seamless snow layers fall at different speeds behind the card. */
+.christmas-scene::before,
+.christmas-scene::after {
+  content: "";
+  position: fixed;
+  inset: -320px 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 24px 38px, var(--snow-color) 2px, transparent 3px),
+    radial-gradient(circle at 118px 146px, var(--snow-color) 1px, transparent 2px),
+    radial-gradient(circle at 193px 257px, var(--snow-color) 2px, transparent 3px);
+  background-size: 240px 320px;
+  animation: christmas-snowfall 16s linear infinite;
+  animation-delay: -8s;
+}
+
+.christmas-scene::after {
+  background-position: 83px 97px;
+  background-size: 310px 320px;
+  opacity: 0.65;
+  animation-duration: 26s;
+  animation-delay: -19s;
+}
+
+@keyframes christmas-snowfall {
+  from { transform: translateY(0); }
+  to { transform: translateY(320px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-scene::before,
+  .christmas-scene::after {
+    animation: none;
+  }
+}
+
+.snowflake { position: absolute; font-size: clamp(22px, 4vw, 46px); line-height: 1; }
+.snowflake-one { top: 13%; left: 7%; transform: rotate(15deg); }
+.snowflake-two { top: 42%; right: 9%; font-size: 28px; }
+.snowflake-three { top: 68%; left: 14%; }
+.snowflake-four { bottom: 7%; right: 17%; transform: rotate(-12deg); }
+.snowflake-five { top: 9%; right: 23%; font-size: 24px; }
+.snowflake-six { bottom: 23%; left: 4%; font-size: 24px; }
+
+.christmas-bauble {
+  position: absolute;
+  top: 96px;
+  width: 48px;
+  height: 54px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 27%, #f08b8e, #b5354b 60%, #79283b);
+  box-shadow: inset -5px -5px 12px rgba(0, 0, 0, 0.15);
+  transform-origin: 50% -140px;
+  animation: christmas-bauble-sway 5s ease-in-out infinite;
+  animation-delay: -1.2s;
+}
+.christmas-bauble::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 140px;
+  background: var(--accent);
+  opacity: 0.6;
+}
+.christmas-bauble::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: 8px;
+  border-radius: 3px 3px 0 0;
+  background: #c7a75d;
+}
+.bauble-red { left: 12%; }
+.bauble-gold {
+  right: 13%;
+  top: 130px;
+  width: 38px;
+  height: 43px;
+  background: radial-gradient(circle at 32% 27%, #fff0bc, #c8a34f 60%, #91702f);
+  animation-duration: 6s;
+  animation-delay: -3.8s;
+}
+
+@keyframes christmas-bauble-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-bauble { animation: none; }
+}
+
+.card { box-shadow: var(--shadow), 0 0 65px rgba(241, 207, 120, 0.06); }
+.title { color: var(--text); }
+.christmas-label {
+  display: block;
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+.christmas-label span { margin: 0 7px; }
+.christmas-tree, .christmas-gifts {
+  display: block;
+  position: absolute;
+  bottom: -30px;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
+}
+.christmas-tree { left: -30px; width: 80px; height: 112px; }
+.christmas-gifts { right: -25px; width: 90px; height: 78px; }
+
+@media (max-width: 600px) {
+  .christmas-tree { left: 4px; bottom: -28px; width: 50px; height: 70px; }
+  .christmas-gifts { right: 4px; bottom: -25px; width: 65px; height: 56px; }
+  .bauble-red { left: 8%; top: 24px; width: 26px; height: 30px; }
+  .bauble-gold { right: 24%; top: 15px; width: 20px; height: 24px; }
+  .snowflake { font-size: 22px; }
+}
